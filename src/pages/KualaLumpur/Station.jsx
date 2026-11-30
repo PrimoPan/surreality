@@ -13,9 +13,12 @@ export const KL_ASSETS = '/assets/kuala-lumpur/';
 export function Skyline({ lang }) {
     const copy = getStationCopy(lang);
     return <figure className="kl-skyline">
-        <img src={KL_ASSETS + 'petronas-night-2400.webp'} width="2400" height="1600" alt={copy.skylineAlt} loading="lazy" decoding="async" />
-        <figcaption><span>{copy.skyline}</span><small>{copy.photo} © <a href="https://commons.wikimedia.org/wiki/File:Kuala_Lumpur,_Malaysia,_Petronas_Towers_at_night.jpg">Vyacheslav Argenberg</a>
-            {' · '}<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · {copy.adapted}</small></figcaption>
+        <picture>
+            <source media="(max-width: 768px)" srcSet={KL_ASSETS + 'convention-centre-petronas-mobile.webp'} width="1050" height="1400" />
+            <img src={KL_ASSETS + 'convention-centre-petronas.webp'} width="1920" height="1440" alt={copy.skylineAlt} loading="lazy" decoding="async" />
+        </picture>
+        <figcaption><span>{copy.skyline}</span><small>{copy.photo} © <a href="https://commons.wikimedia.org/wiki/File:KLCC.jpg">Maccess Corporation</a>
+            {' · '}<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · {copy.adapted}</small></figcaption>
     </figure>;
 }
 

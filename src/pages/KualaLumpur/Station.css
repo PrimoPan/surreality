@@ -18,7 +18,7 @@
 .kl-home .central-hero__details span, .kl-home .central-featured h3 svg, .kl-home .central-archives__edition svg {color: var(--kl-gold);}
 .kl-home .central-text-link, .kl-visit .central-text-link, .kl-about .central-text-link { color: #ffe876; border-bottom-color: #b59f4f; }
 .kl-skyline { margin: 0; background: #07172e; }
-.kl-skyline > img { display: block; width: 100%; height: auto; max-height: 89svh; object-fit: cover; object-position: center top; }
+.kl-skyline img { display: block; width: 100%; height: auto; }
 .kl-skyline figcaption { padding: .75rem 5.5%; display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .35rem 2rem; color: #f4f7ff; }
 .kl-skyline small { font-size: .75rem; line-height: 1.5; color: #d3dced; }
 .kl-skyline figcaption a { text-decoration: underline; text-underline-offset: .15em; }
@@ -45,7 +45,6 @@
     .kl-home .central-hero { height: 92svh; min-height: 30rem; }
     .kl-home .central-hero__shade { background: linear-gradient(0deg, #102445 16%, #102445e8 32%, #10244524 65%); }
     .kl-event-logo { right: auto; left: 5.5%; top: calc(var(--header-height-mobile) + .85rem); width: 8.5rem; padding: .32rem .48rem; }
-    .kl-skyline > img { height: min(64svh, 37rem); object-position: center top; }
     .kl-about__intro { padding-top: calc(var(--header-height-mobile) + 3rem); }
     .kl-about__making { grid-template-columns: 1fr; }
 }
