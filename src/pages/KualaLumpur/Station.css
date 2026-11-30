@@ -1,0 +1,55 @@
+/* SIGGRAPH Asia 2026 identity: conference blue and gold on ink. */
+.kl-home, .kl-catalogue, .kl-about, .kl-contact, .kl-visit, .exhibition-nav--kl {
+    --kl-ink: #102445;
+    --kl-blue: #5d86c5;
+    --kl-gold: #fbda01;
+}
+.major-nav.exhibition-nav--kl { background: #102445f3; border-bottom: 1px solid #5d86c57d; }
+.exhibition-nav--kl .exhibition-nav__desktop a.active { text-decoration-color: var(--kl-gold); }
+.kl-home, .kl-about, .kl-catalogue, .kl-contact { background: var(--kl-ink); color: #f4f7ff; }
+.kl-home .central-hero { height: 94svh; background: var(--kl-ink); }
+.kl-home .central-hero__shade { background: linear-gradient(0deg,#07162cee 0, #0c1d35a8 30%, transparent 69%),linear-gradient(90deg,#091b366e,transparent 65%); }
+.kl-home .central-kicker, .kl-visit .central-kicker, .kl-about .central-kicker, .kl-catalogue .central-catalogue__venue { color: var(--kl-gold); }
+.kl-home .central-kicker::before, .kl-visit .central-kicker::before, .kl-about .central-kicker::before { background: var(--kl-gold); }
+.kl-event-logo { position: absolute; top: calc(var(--header-height) + 1.25rem); right: 5.5%; display: block; width: clamp(9.5rem,15vw,15rem); padding: .55rem .7rem; background: #fff; }
+.kl-event-logo img { display: block; width: 100%; height: auto; }
+.kl-home button.central-film-link { background: var(--kl-gold); color: #102445; border-color: var(--kl-gold); }
+.kl-home button.central-film-link:hover { background: #fff0ad; color: #102445; }
+.kl-home .central-hero__details span, .kl-home .central-featured h3 svg, .kl-home .central-archives__edition svg {color: var(--kl-gold);}
+.kl-home .central-text-link, .kl-visit .central-text-link, .kl-about .central-text-link { color: #ffe876; border-bottom-color: #b59f4f; }
+.kl-skyline { margin: 0; background: #07172e; }
+.kl-skyline > img { display: block; width: 100%; height: auto; max-height: 89svh; object-fit: cover; object-position: center top; }
+.kl-skyline figcaption { padding: .75rem 5.5%; display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .35rem 2rem; color: #f4f7ff; }
+.kl-skyline small { font-size: .75rem; line-height: 1.5; color: #d3dced; }
+.kl-skyline figcaption a { text-decoration: underline; text-underline-offset: .15em; }
+.kl-home .central-featured__image img { aspect-ratio: 4/3; }
+.kl-home .central-statement, .kl-about .central-statement { background: linear-gradient(105deg,#14294c,#0e1d35 48%,#090e17 83%); }
+.kl-home .central-statement h2 em, .kl-about .central-statement h2 em { color: #ffe876; }
+.kl-visit { background: #1a3962; border-top-color: var(--kl-blue); }
+.kl-visit h3 { font-size: 1.1rem; margin-top: 1.2rem; }
+.kl-visit .central-visit__hours > a { margin-top: .6rem; }
+.kl-visit .kl-booking { margin-top: 1rem; }
+.kl-home .central-archives { background: #0c1e39; }
+.kl-about__intro { padding-block: calc(var(--header-height) + 4rem) 4rem; }
+.kl-about__intro h1 { margin: 0 0 1.5rem; font-size: clamp(2.7rem,5.3vw,5.1rem); line-height: 1.05; }
+.kl-about__intro > p:not(.central-kicker), .kl-about__making p { max-width: 60ch; font-size: 1.1rem; line-height: 1.75; }
+.kl-about__making { padding-block: 4.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem,6vw,6rem); }
+.kl-about__making h2 { font-size: clamp(1.7rem,3vw,2.8rem); margin: 0 0 1rem; }
+.kl-about__partners { padding-bottom: 4.5rem; }
+.kl-about__partners h2 { font-size: clamp(1.7rem,3vw,2.8rem); }
+.kl-about__partners img { width: 100%; height: auto; background: white; display: block; }
+.kl-catalogue { background: linear-gradient(155deg,#234575, #142e50 27rem, var(--kl-ink) 90%); }
+.kl-contact { padding-top: calc(var(--header-height) + 3rem); }
+.kl-contact .contact-card, .kl-contact .contact-block h3 { color: #f4f7ff; }
+@media (max-width:768px) {
+    .kl-home .central-hero { height: 92svh; min-height: 30rem; }
+    .kl-home .central-hero__shade { background: linear-gradient(0deg, #102445 16%, #102445e8 32%, #10244524 65%); }
+    .kl-event-logo { right: auto; left: 5.5%; top: calc(var(--header-height-mobile) + .85rem); width: 8.5rem; padding: .32rem .48rem; }
+    .kl-skyline > img { height: min(64svh, 37rem); object-position: center top; }
+    .kl-about__intro { padding-top: calc(var(--header-height-mobile) + 3rem); }
+    .kl-about__making { grid-template-columns: 1fr; }
+}
+@media (min-width:961px) and (max-width:1130px) {
+    .exhibition-nav--kl .exhibition-nav__desktop { display: none; }
+    .exhibition-nav--kl .exhibition-menu { display: grid; place-items: center; }
+}

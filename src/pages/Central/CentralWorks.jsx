@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Modal from 'react-modal';
 import { ArrowUpRight, Search, X } from 'lucide-react';
 import { centralArtworkText } from './centralArtworkText';
-import works from './centralArtworks.json';
+import centralWorks from './centralArtworks.json';
 import './CentralWorks.css';
 
 const labels = {
@@ -33,19 +33,16 @@ const labels = {
 const assetUrl = (work) => (process.env.PUBLIC_URL || '') + work.image;
 
 // Visitors can search in any of the site's three languages.
-const searchTerms = works.map((work) =>
-    [work.title_en, work.title_cn, work.title_hk,
-        work.artist_en, work.artist_cn, work.artist_hk]
-        .join(' ').toLowerCase()
-);
 
-export default function CentralWorks({ lang = 'en' }) {
+export default function CentralWorks({ lang = 'en', works = centralWorks, venue, className = '' }) {
     const copy = labels[lang] || labels.en;
     const location = useLocation();
     const navigate = useNavigate();
     const [query, setQuery] = useState('');
-    const filtered = works.filter((_, index) =>
-        searchTerms[index].includes(query.trim().toLowerCase())
+    const search = query.trim().toLowerCase();
+    const filtered = works.filter(work =>
+        [work.title_en, work.title_cn, work.title_hk, work.artist_en, work.artist_cn, work.artist_hk]
+            .join(' ').toLowerCase().includes(search)
     );
     const selected = works.find(work => '#' + work.id === location.hash);
     const close = () => {
@@ -54,11 +51,11 @@ export default function CentralWorks({ lang = 'en' }) {
     };
 
     return (
-        <main className="central-catalogue" id="central-works">
+        <main className={'central-catalogue ' + className} id="central-works">
             <div className="central-catalogue__inner">
                 <header className="central-catalogue__header">
                     <div>
-                        <p className="central-catalogue__venue">{copy.venue}</p>
+                        <p className="central-catalogue__venue">{venue || copy.venue}</p>
                         <h1>{copy.title}</h1>
                     </div>
                     <label className="central-catalogue__search">

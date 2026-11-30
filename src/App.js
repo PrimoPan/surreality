@@ -21,6 +21,7 @@ import CentralWorks from './pages/Central/CentralWorks';
 import News from './pages/News/News';
 import Contact from './pages/Contact/Contact';
 import CentralVisit from './pages/Central/CentralVisit';
+import { KualaLumpurAbout, KualaLumpurVisit, KualaLumpurWorks } from './pages/KualaLumpur/Station';
 import DigitalGarden from './pages/DigitalGarden/DigitalGarden';
 import SymbioticRealms from './pages/SymbioticRealms/SymbioticRealms';
 import City from './pages/City/City';
@@ -44,7 +45,14 @@ export default function App() {
                 <Header lang={lang} onLangChange={setLang} />
 
                 <Routes>
-                    <Route path="/"                 element={<Home               lang={lang} />} />
+                    <Route path="/"                 element={<Home lang={lang} station="kl" />} />
+                    <Route path="/hong-kong-central">
+                        <Route index element={<Home lang={lang} station="hk" />} />
+                        <Route path="info" element={<CentralWorks lang={lang} />} />
+                        <Route path="agenda" element={<CentralVisit lang={lang} />} />
+                        <Route path="about" element={<AboutTwo lang={lang} />} />
+                        <Route path="contact" element={<Contact lang={lang} site="hk" />} />
+                    </Route>
                     <Route path="/surreality-2-0">
                         <Route index element={<SurrealityTwoHome lang={lang} />} />
                         <Route path="about" element={<ArchiveAbout lang={lang} />} />
@@ -77,16 +85,16 @@ export default function App() {
                     ))}
                     <Route path="/surreality-1-0/about"   element={<SurrealityOneAbout lang={lang} />} />
                     <Route path="/surreality-1-0/contact" element={<Contact            lang={lang} />} />
-                    <Route path="/about"            element={<AboutTwo           lang={lang} />} />
-                    <Route path="/info"             element={<CentralWorks       lang={lang} />} />
+                    <Route path="/about"            element={<KualaLumpurAbout lang={lang} />} />
+                    <Route path="/info"             element={<KualaLumpurWorks lang={lang} />} />
                     <Route path="/news"             element={<News               lang={lang} />} />
-                    <Route path="/agenda"           element={<CentralVisit       lang={lang} />} />
+                    <Route path="/agenda"           element={<KualaLumpurVisit lang={lang} />} />
                     <Route path="/ocean"            element={<Ocean              lang={lang} />} />
                     <Route path="/garden"           element={<DigitalGarden      lang={lang} />} />
                     <Route path="/realms"           element={<SymbioticRealms     lang={lang} />} />
                     <Route path="/city"             element={<City               lang={lang} />} />
                     <Route path="/exhibition/:campus/:area" element={<MRExhibition lang={lang} />} />
-                    <Route path="/contact"          element={<Contact            lang={lang} />} />
+                    <Route path="/contact"          element={<Contact lang={lang} site="kl" />} />
                 </Routes>
             </ParallaxProvider>
         </BrowserRouter>

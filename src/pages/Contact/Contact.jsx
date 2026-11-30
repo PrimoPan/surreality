@@ -1,9 +1,9 @@
 // src/pages/Contact/Contact.jsx
 import React from 'react';
-import { useMatch } from 'react-router-dom';
+import { getStationCopy } from '../KualaLumpur/copy';
 import './Contact.css';
 
-export default function Contact({ lang = 'en' }) {
+export default function Contact({ lang = 'en', site }) {
     /* —— 1. 多语言文案 —— */
     const texts = {
         en: {
@@ -47,15 +47,15 @@ export default function Contact({ lang = 'en' }) {
             websiteLabel: '官方網站：',
         },
     };
-    const isCurrent = useMatch('/contact');
-    const isArchive = !isCurrent;
+    const isArchive = !site;
+    const kl = getStationCopy(lang);
     const { header, locationLabel, officeLabel, venueLabel, venueAddress, addressLines, emailLabel, websiteLabel } =
-        texts[lang] || texts.en;
+        { ...(texts[lang] || texts.en), ...(site === 'kl' ? { venueLabel: kl.venue, venueAddress: kl.address } : {}) };
     const labWebsite = 'https://mc2-lab.space/';
 
     /* —— 2. OpenStreetMap iframe URL —— */
-    const lat = isArchive ? 22.887358 : 22.2853;
-    const lon = isArchive ? 113.4822253 : 114.1617;
+    const lat = site === 'kl' ? 3.1536 : isArchive ? 22.887358 : 22.2853;
+    const lon = site === 'kl' ? 101.7134 : isArchive ? 113.4822253 : 114.1617;
     const bbox = [
         (lon - 0.01).toFixed(4),
         (lat - 0.01).toFixed(4),
@@ -68,7 +68,7 @@ export default function Contact({ lang = 'en' }) {
 
     /* —— 3. 结构 —— */
     return (
-        <section className="main-section contact-section">
+        <section className={'main-section contact-section' + (site === 'kl' ? ' kl-contact' : '')}>
             {/* logo 可选，若想隐藏可删 */}
             <img
                 className="contact-logo"

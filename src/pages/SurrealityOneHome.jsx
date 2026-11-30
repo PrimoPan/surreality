@@ -168,7 +168,7 @@ export default function SurrealityOneHome({ lang }) {
                 <EditionPortalLink
                     lang={lang}
                     context="current"
-                    edition={{ en: 'SURREALITY · Central', 'zh-Hans': 'SURREALITY · 香港中环', 'zh-Hant': 'SURREALITY · 香港中環' }[lang]}
+                    edition={{ en: 'SURREALITY · Kuala Lumpur', 'zh-Hans': 'SURREALITY · 吉隆坡', 'zh-Hant': 'SURREALITY · 吉隆坡' }[lang]}
                     to="/"
                 />
             </section>

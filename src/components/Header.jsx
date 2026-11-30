@@ -5,12 +5,16 @@ import { Menu, X } from 'lucide-react';
 import './Header.css';
 
 const labels = {
-    en: { home: 'Home', works: 'Artworks', info: 'Information', visit: 'Visit', agenda: 'Agenda', central: 'Central exhibition', past: 'Past exhibitions', about: 'About us', contact: 'Contact', language: 'Language', menu: 'Menu', close: 'Close menu' },
-    'zh-Hans': { home: '首页', works: '展出作品', info: '展览信息', visit: '参观信息', agenda: '日程', central: '中环展览', past: '往届展览', about: '关于我们', contact: '联系我们', language: '语言', menu: '菜单', close: '关闭菜单' },
-    'zh-Hant': { home: '首頁', works: '展出作品', info: '展覽資訊', visit: '參觀資訊', agenda: '日程', central: '中環展覽', past: '往屆展覽', about: '關於我們', contact: '聯絡我們', language: '語言', menu: '選單', close: '關閉選單' },
+    en: { home: 'Home', works: 'Artworks', info: 'Information', visit: 'Visit', archiveVisit: 'Exhibition details', agenda: 'Agenda', current: 'Kuala Lumpur exhibition', past: 'Past exhibitions', about: 'About us', contact: 'Contact', language: 'Language', menu: 'Menu', close: 'Close menu' },
+    'zh-Hans': { home: '首页', works: '展出作品', info: '展览信息', visit: '参观信息', archiveVisit: '展期与地点', agenda: '日程', current: '吉隆坡展览', past: '往届展览', about: '关于我们', contact: '联系我们', language: '语言', menu: '菜单', close: '关闭菜单' },
+    'zh-Hant': { home: '首頁', works: '展出作品', info: '展覽資訊', visit: '參觀資訊', archiveVisit: '展期與地點', agenda: '日程', current: '吉隆坡展覽', past: '往屆展覽', about: '關於我們', contact: '聯絡我們', language: '語言', menu: '選單', close: '關閉選單' },
 };
 
 const editionMetadata = new Map(Object.entries({
+    'hong-kong-central': {
+        title: 'SURREALITY · Hong Kong Observation Wheel archive',
+        description: 'Revisit the exhibition at the Hong Kong Observation Wheel on 27–28 November 2026.',
+    },
     'surreality-2-0': {
         title: 'SURREALITY 2.0 · Hong Kong & Guangzhou, 2026',
         description: 'The June 2026 SURREALITY exhibition at HKUST and HKUST(GZ). Explore the works, seven exhibition areas and programme.',
@@ -27,7 +31,8 @@ export default function Header({ lang, onLangChange }) {
     const edition = pathname.split('/')[1];
     const firstEdition = edition === 'surreality-1-0';
     const secondEdition = edition === 'surreality-2-0';
-    const archive = firstEdition || secondEdition;
+    const central = edition === 'hong-kong-central';
+    const archive = firstEdition || secondEdition || central;
     useEffect(() => {
         const metadata = editionMetadata.get(edition);
         if (!metadata) return;
@@ -44,10 +49,10 @@ export default function Header({ lang, onLangChange }) {
     const prefix = archive ? `/${edition}` : '';
     const l = labels[lang];
     const links = [
-        [prefix || '/', secondEdition ? 'SURREALITY 2.0' : l.home], [prefix + '/info', archive ? l.info : l.works],
-        ...(!firstEdition ? [[prefix + '/agenda', secondEdition ? l.agenda : l.visit]] : []),
+        [prefix || '/', secondEdition ? 'SURREALITY 2.0' : l.home], [prefix + '/info', (firstEdition || secondEdition) ? l.info : l.works],
+        ...(!firstEdition ? [[prefix + '/agenda', secondEdition ? l.agenda : central ? l.archiveVisit : l.visit]] : []),
         [prefix + '/about', l.about], [prefix + '/contact', l.contact],
-        ...(archive ? [['/', l.central]] : [['/#past-exhibitions', l.past]]),
+        ...(archive ? [['/', l.current]] : [['/#past-exhibitions', l.past]]),
         ...(secondEdition ? [['/surreality-1-0', 'SURREALITY 1.0']] : []),
     ];
     const navLinks = links.map(([path, title]) => path.includes('#') ? (
@@ -68,7 +73,7 @@ export default function Header({ lang, onLangChange }) {
 
     return (
         <>
-            <header className={'major-nav exhibition-nav' + (archive ? ' exhibition-nav--archive' : ' exhibition-nav--central')}>
+            <header className={'major-nav exhibition-nav' + (archive ? ' exhibition-nav--archive' : ' exhibition-nav--kl')}>
                 <div className="nav-logo">
                     <img src="/images/central/hkust-35-nav.webp" alt="HKUST 35" />
                     <div className="vertical" />
